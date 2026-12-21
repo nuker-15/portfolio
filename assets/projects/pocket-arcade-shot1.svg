@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1200" height="675" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pocket Arcade key art screenshot 1">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="0.65"><stop offset="0" stop-color="#492423"/><stop offset="1" stop-color="#160c0d"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="45%" r="64%"><stop offset="0" stop-color="#e03a18" stop-opacity=".6"/><stop offset=".58" stop-color="#e03a18" stop-opacity=".17"/><stop offset="1" stop-color="#e03a18" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx="50%" cy="46%" r="72%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<pattern id="dots" width="1.7" height="1.7" patternUnits="userSpaceOnUse"><circle cx=".85" cy=".85" r=".24" fill="#f3b4a7" opacity=".5"/></pattern>
+<pattern id="scan" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height=".32" fill="#000" opacity=".5"/></pattern>
+</defs>
+<rect width="100" height="100" fill="url(#bg)"/>
+<rect width="100" height="100" fill="url(#glow)"/>
+<circle cx="62.28" cy="80.09" r="0.19" fill="#fff" opacity="0.28"/><circle cx="51.74" cy="83.73" r="0.30" fill="#fff" opacity="0.39"/><circle cx="20.55" cy="91.54" r="0.32" fill="#fff" opacity="0.15"/><circle cx="52.13" cy="79.91" r="0.40" fill="#fff" opacity="0.30"/><circle cx="55.56" cy="48.16" r="0.25" fill="#fff" opacity="0.30"/><circle cx="22.97" cy="24.49" r="0.23" fill="#fff" opacity="0.34"/><circle cx="17.53" cy="19.29" r="0.17" fill="#fff" opacity="0.15"/><circle cx="68.64" cy="21.12" r="0.37" fill="#fff" opacity="0.35"/><circle cx="75.66" cy="55.65" r="0.31" fill="#fff" opacity="0.26"/><circle cx="47.04" cy="52.97" r="0.33" fill="#fff" opacity="0.34"/><circle cx="26.16" cy="93.44" r="0.16" fill="#fff" opacity="0.18"/><circle cx="80.64" cy="27.49" r="0.23" fill="#fff" opacity="0.37"/><circle cx="56.51" cy="89.69" r="0.16" fill="#fff" opacity="0.18"/><circle cx="23.92" cy="52.32" r="0.20" fill="#fff" opacity="0.38"/><circle cx="65.95" cy="88.86" r="0.42" fill="#fff" opacity="0.20"/><circle cx="86.98" cy="42.57" r="0.35" fill="#fff" opacity="0.25"/><circle cx="42.28" cy="20.69" r="0.30" fill="#fff" opacity="0.30"/><circle cx="15.40" cy="59.28" r="0.18" fill="#fff" opacity="0.37"/><circle cx="94.81" cy="29.32" r="0.16" fill="#fff" opacity="0.36"/><circle cx="26.43" cy="79.13" r="0.38" fill="#fff" opacity="0.17"/><circle cx="43.65" cy="33.62" r="0.43" fill="#fff" opacity="0.14"/><circle cx="1.32" cy="95.46" r="0.19" fill="#fff" opacity="0.34"/>
+<g transform="translate(-1.2 0.4) rotate(-1.6 50 50) translate(50 50) scale(1.05) translate(-50 -50)">
+
+  <ellipse cx="52" cy="87" rx="23" ry="3.2" fill="#000" opacity=".35"/>
+  <g fill="#e7694f" opacity=".9"><polygon points="20,30 23.2,24.5 26.4,30" transform="rotate(-14 23 27)"/></g>
+  <circle cx="80" cy="32" r="3" fill="#ffd166"/>
+  <g stroke="#fbe5e1" stroke-width="1.1" stroke-linecap="round" fill="none"><path d="M19 55 L23 59 M23 55 L19 59"/></g>
+  <circle cx="22" cy="70" r="2.4" fill="none" stroke="#fbe5e1" stroke-width=".9"/>
+  <g fill="#fbe5e1"><circle cx="80" cy="56" r="1.2"/><circle cx="85" cy="62" r="1.8"/><circle cx="79" cy="68" r=".9"/><circle cx="15" cy="39" r="1.3"/><circle cx="83" cy="16" r="1.1"/></g>
+  <g fill="#ffd166"><rect x="76" y="12" width="4" height="1.2" rx=".6" transform="rotate(32 78 12.6)"/><rect x="12" y="64" width="4" height="1.2" rx=".6" transform="rotate(-28 14 64.6)"/></g>
+  <g transform="rotate(-7 50 47)">
+    <rect x="35" y="12" width="30" height="70" rx="5.2" fill="#15141f" stroke="#fbe5e1" stroke-opacity=".55" stroke-width=".52"/>
+    <rect x="37.2" y="16" width="25.6" height="59.5" rx="3" fill="#691e11"/>
+    <rect x="46" y="13.7" width="8" height="1.1" rx=".55" fill="#fbe5e1" opacity=".45"/>
+    <rect x="38.5" y="27.7" width="8.2" height="10.6" rx="2" fill="#691e11" opacity="1"/><polygon points="42.6,30.4 45.2,35.2 40,35.2" fill="#f6f2e8"/><rect x="45.9" y="27.7" width="8.2" height="10.6" rx="2" fill="#fbe5e1" opacity="0.94"/><circle cx="50" cy="33" r="2.4" fill="#e03a18"/><rect x="53.3" y="27.7" width="8.2" height="10.6" rx="2" fill="#691e11" opacity="1"/><circle cx="57.4" cy="33" r="2.3" fill="none" stroke="#f6f2e8" stroke-width="1"/><rect x="38.5" y="38.7" width="8.2" height="10.6" rx="2" fill="#e7694f" opacity="1"/><rect x="40" y="43.3" width="5.2" height="1.4" rx=".3" fill="#f6f2e8"/><rect x="41.9" y="41.4" width="1.4" height="5.2" rx=".3" fill="#f6f2e8"/><rect x="45.9" y="38.7" width="8.2" height="10.6" rx="2" fill="#fbe5e1" opacity="0.94"/><polygon points="50,41.3 52.7,44 50,46.7 47.3,44" fill="#e03a18"/><rect x="53.3" y="38.7" width="8.2" height="10.6" rx="2" fill="#e7694f" opacity="1"/><circle cx="55.4" cy="44" r=".9" fill="#f6f2e8"/><circle cx="57.4" cy="44" r=".9" fill="#f6f2e8"/><circle cx="59.4" cy="44" r=".9" fill="#f6f2e8"/><rect x="38.5" y="49.7" width="8.2" height="10.6" rx="2" fill="#691e11" opacity="1"/><circle cx="42.6" cy="55" r="2.3" fill="none" stroke="#f6f2e8" stroke-width="1"/><rect x="45.9" y="49.7" width="8.2" height="10.6" rx="2" fill="#fbe5e1" opacity="0.94"/><polygon points="50,52.4 52.6,57.2 47.4,57.2" fill="#e03a18"/><rect x="53.3" y="49.7" width="8.2" height="10.6" rx="2" fill="#691e11" opacity="1"/><circle cx="57.4" cy="55" r="2.4" fill="#f6f2e8"/>
+    <rect x="46" y="78" width="8" height="1.1" rx=".55" fill="#fbe5e1" opacity=".55"/>
+  </g>
+</g>
+<rect width="100" height="100" fill="url(#dots)" opacity=".16"/>
+<rect width="100" height="100" fill="url(#scan)" opacity=".35"/>
+<rect width="100" height="100" fill="url(#vig)"/>
+</svg>

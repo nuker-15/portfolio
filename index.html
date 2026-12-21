@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alex Carter — Full-stack &amp; game developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Alex Carter, a full-stack and game developer. Games, apps and tools, resume and contact."
+    />
+    <meta name="theme-color" content="#434348" />
+    <meta property="og:title" content="Alex Carter — Portfolio" />
+    <meta property="og:description" content="Full-stack and game developer. Games, apps and tools, resume and contact." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="assets/avatar.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <nav class="nav-bar" aria-label="Main navigation">
+          <a href="#/" data-route="/">About me</a>
+          <a href="#/game-projects" data-route="/game-projects">Games</a>
+          <a href="#/other-projects" data-route="/other-projects">Other projects</a>
+          <a href="#/resume" data-route="/resume">Resume</a>
+          <a href="#/contact" data-route="/contact">Contact</a>
+        </nav>
+      </header>
+
+      <main class="main" id="main"></main>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <div class="left" id="footer-left">Portfolio by Alex Carter</div>
+          <div class="right" id="footer-right">
+            Reach me at <a href="mailto:hello@alexcarter.dev">hello@alexcarter.dev</a> or
+            <a href="#/contact">through here</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Project dialogs are rendered here -->
+    <div id="modal-root"></div>
+
+    <noscript>
+      <div style="max-width: 700px; margin: 0 auto; padding: 24px; color: #dcdcdc; font-family: Helvetica, Arial, sans-serif">
+        <h1 style="font-weight: 400">Alex Carter — portfolio</h1>
+        <p>
+          This portfolio is a small JavaScript app and needs JavaScript enabled to show its pages. Feel free to reach
+          me directly at <a style="color: #dcdcdc" href="mailto:hello@alexcarter.dev">hello@alexcarter.dev</a>.
+        </p>
+      </div>
+    </noscript>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
