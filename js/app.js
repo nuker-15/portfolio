@@ -23,6 +23,8 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>',
     mail:
       '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm.9 2L12 13l8.1-6H3.9zM3 8.9V17h18V8.9l-8.4 6.2a1 1 0 0 1-1.2 0L3 8.9z"/></svg>',
+    phone:
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>',
     github:
       '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>',
     linkedin:
@@ -55,14 +57,25 @@
 
   const yearsOfExperience = () => Math.max(0, new Date().getFullYear() - Number(DATA.owner.careerStart || new Date().getFullYear()));
 
+  // Returns the two dialog screenshot paths for a project. Use an explicit
+  // `shots` array when a project has real images; otherwise fall back to
+  // "<image basename>-shot1.<ext>" / "-shot2.<ext>" using the cover's extension.
+  function projectShots(project) {
+    if (Array.isArray(project.shots) && project.shots.length) return project.shots;
+    const image = String(project.image || "");
+    const ext = (image.match(/\.[a-z0-9]+$/i) || [""])[0] || ".svg";
+    const base = ext === image ? image : image.slice(0, -ext.length);
+    return [`${base}-shot1${ext}`, `${base}-shot2${ext}`];
+  }
+
   // Replaces {{years}} and (for projects) {{shot1}} / {{shot2}} placeholders.
   function fill(html, project) {
     let out = String(html == null ? "" : html).replace(/\{\{years\}\}/g, String(yearsOfExperience()));
     if (project) {
-      const base = String(project.image || "").replace(/\.svg$/i, "");
+      const shots = projectShots(project);
       out = out
-        .replace(/\{\{shot1\}\}/g, `${base}-shot1.svg`)
-        .replace(/\{\{shot2\}\}/g, `${base}-shot2.svg`);
+        .replace(/\{\{shot1\}\}/g, esc(shots[0] || ""))
+        .replace(/\{\{shot2\}\}/g, esc(shots[1] || ""));
     }
     return out;
   }
@@ -87,9 +100,10 @@
 
   function cardHtml(project, index) {
     const classes = ["project-item", project.wide ? "wide" : "", project.high ? "high" : ""].filter(Boolean).join(" ");
+    const position = project.imagePosition ? `;background-position:${esc(project.imagePosition)}` : "";
     return `
       <button class="${classes}" type="button" data-project="${esc(project.id)}" style="--i:${index}" aria-label="Open details for ${esc(project.name)}">
-        <span class="project-item-image" style="background-image:url('${esc(project.image)}')"></span>
+        <span class="project-item-image" style="background-image:url('${esc(project.image)}')${position}"></span>
         <span class="title-bar" style="background-color:${esc(project.accent)}dd"><span class="title-text">${esc(project.name)}</span></span>
       </button>`;
   }
@@ -98,10 +112,14 @@
     const section = DATA[sectionKey];
     const cards = section.projects.map(cardHtml).join("");
     const footnote = section.footnoteHtml ? `<div class="page-footnote">${fill(section.footnoteHtml)}</div>` : "";
+    const note = section.placeholderNote
+      ? `<div class="placeholder-note" role="note">${esc(section.placeholderNote)}</div>`
+      : "";
     return `
       <section class="page-projects">
         <h1>${esc(section.title)}</h1>
         <div class="page-intro">${fill(section.intro)}</div>
+        ${note}
         <div class="projects-list">${cards}</div>
         ${footnote}
       </section>`;
@@ -162,6 +180,10 @@
       )
       .join("");
 
+    // Optional sections disappear when their arrays are empty.
+    const languagesSection = languages ? `<h2>Languages</h2>${languages}` : "";
+    const interestsSection = interests ? `<h2>Besides…</h2>${interests}` : "";
+
     return `
       <section class="resume">
         <h1>Resume</h1>
@@ -185,10 +207,8 @@
           <div class="skills-grid">${skills}</div>
           <h2>Education</h2>
           ${education}
-          <h2>Languages</h2>
-          ${languages}
-          <h2>Besides…</h2>
-          ${interests}
+          ${languagesSection}
+          ${interestsSection}
         </div>
       </section>`;
   }
@@ -245,9 +265,9 @@
       case "/":
         return `${name} — ${DATA.owner.role}`;
       case "/game-projects":
-        return `Games — ${name}`;
+        return `${DATA.games.title} — ${name}`;
       case "/other-projects":
-        return `Apps & tools — ${name}`;
+        return `${DATA.other.title} — ${name}`;
       case "/resume":
         return `Resume — ${name}`;
       case "/contact":
@@ -333,6 +353,10 @@
   function openProject(id) {
     const project = allProjects().find((p) => p.id === id);
     if (!project) return;
+    const section = DATA.games.projects.includes(project) ? DATA.games : DATA.other;
+    const placeholderNote = section.placeholderNote
+      ? `<div class="notice yellow dialog-placeholder">${esc(section.placeholderNote)}</div>`
+      : "";
 
     const previousFocus = document.activeElement;
     lastFocused = previousFocus;
@@ -345,6 +369,7 @@
         <button class="dialog-close" type="button" data-modal-close aria-label="Close dialog">${ICONS.close}</button>
         <div class="dialog-content">
           ${project.meta ? `<div class="dialog-meta">${esc(project.meta)}</div>` : ""}
+          ${placeholderNote}
           ${fill(project.html, project)}
           <div class="dialog-bottom">
             <button class="dialog-close-button" type="button" data-modal-close>Close</button>

@@ -1,18 +1,18 @@
-# Alex Carter — Portfolio
+# Dhanush S. — Portfolio
 
-A minimal, dark portfolio site in **plain HTML, CSS and JavaScript** — no frameworks, no build step, no dependencies to install. The visual language (palette, type scale, 3-column project mosaic, accent-coloured project dialogs, resume and print layout) follows [schouffy.github.io](https://schouffy.github.io/#/), with original content and artwork.
+A minimal, dark portfolio site in **plain HTML, CSS and JavaScript** — no frameworks, no build step, no dependencies to install. The visual language (palette, type scale, 3-column project mosaic, accent-coloured project dialogs, resume and print layout) follows [schouffy.github.io](https://schouffy.github.io/#/), with original artwork.
 
-> **Demo content:** “Alex Carter” is a fictional persona used as editable placeholder content. Replace the details in `js/data.js` and the files in `assets/` before publishing.
+> **Content status:** Profile, About, Resume and Contact are populated from `resume 2026.pdf`, and profile facts were extended with the user's WCC (Nextwave Multimedia) and MindGymm (IACG Multimedia College) work. The **Games** page uses real titles with official key art and screenshots from Nextwave Multimedia and MindGymm. **Other projects** still uses clearly labelled sample placeholders, and `assets/avatar.svg` is a generic pixel-art avatar. Replace those before publishing.
 
 ## Pages
 
 | Route | Page |
 | --- | --- |
 | `#/` | About me — intro and portrait |
-| `#/game-projects` | Games — mosaic grid of 8 projects with detail dialogs |
-| `#/other-projects` | Apps & tools — grid of 6 projects with detail dialogs |
-| `#/resume` | Resume — experience, skills, education, languages, interests, plus a **Print / Save as PDF** button |
-| `#/contact` | Contact — email and social links |
+| `#/game-projects` | Games — 4 real titles (WCC series 1–3 and MindGymm) with detail dialogs |
+| `#/other-projects` | Other projects — 6 sample placeholder cards with detail dialogs |
+| `#/resume` | Resume — experience, skills and education, plus a **Print / Save as PDF** button |
+| `#/contact` | Contact — email, phone and LinkedIn |
 | anything else | 404 page |
 
 Hash routing means every page works from `file://`, GitHub Pages, Netlify or any static host, with no server rewrite rules.
@@ -39,7 +39,7 @@ Portfolio/
 │   └── app.js          Hash router, page templates, project dialogs, focus handling
 ├── assets/
 │   ├── avatar.svg      Portrait used on About, Resume and as the favicon
-│   └── projects/       Cover, screenshot 1 and screenshot 2 for each project (42 SVGs)
+│   └── projects/       Cover and screenshot images, plus sample SVG placeholders for Other projects
 └── README.md
 ```
 
@@ -51,30 +51,46 @@ Everything text-related is in **`js/data.js`**. Edit it with any text editor and
 
 - **`owner`** — name, role, email, `careerStart` (year used to fill `{{years}}` placeholders), avatar path, and optional `repoUrl` for the footer credit. Leave `repoUrl` empty to remove the link.
 - **`aboutHtml`** — About page copy. HTML is allowed; use `{{years}}` for years of experience.
-- **`games` / `other`** — page title, intro, optional footnote, and a `projects` array. Each project has:
+- **`games` / `other`** — page title, intro, optional `placeholderNote` shown above the grid and at the top of each dialog, optional footnote, and a `projects` array. Each project has:
   - `id` — unique slug (used in `data-project` and for locating screenshots)
   - `name`, `accent` (6-digit hex), `meta` (small line shown at the top of the dialog)
   - `image` — cover path
+  - `imagePosition` — optional CSS `background-position` for the cover crop, e.g. `"center 35%"`
+  - `shots` — optional array of two screenshot paths. If omitted, `{{shot1}}` / `{{shot2}}` fall back to `<image basename>-shot1.<ext>` / `-shot2.<ext>` using the cover's extension
   - `wide: true` — spans 2 columns in the desktop mosaic
   - `high: true` — spans 2 rows
   - `html` — dialog body. Use `<div class="paragraph">…</div>` blocks, `.shot-grid` for two images, `.notice` (green) or `.notice.yellow` for callouts, and `{{shot1}}` / `{{shot2}}` for screenshots
-- **`resume`** — intro HTML, `experience`, `skills`, `education`, `languages` and `interests` lists. Lists in the dialog/copy support the small HTML subset shown in the file.
-- **`contact`** — intro and `links` (`label`, `value`, `href`, `icon`, `external`). Available icons: `mail`, `github`, `linkedin`, `itch`, `x`.
+- **`resume`** — intro HTML, `experience`, `skills`, `education`, `languages` and `interests` lists. `languages` and `interests` are hidden when left as empty arrays. Lists in the dialog/copy support the small HTML subset shown in the file.
+- **`contact`** — intro and `links` (`label`, `value`, `href`, `icon`, `external`). Available icons: `mail`, `phone`, `github`, `linkedin`, `itch`, `x`.
 
 ### Project images
 
-For a project whose `image` is `assets/projects/my-game.svg`, `{{shot1}}` and `{{shot2}}` resolve to `assets/projects/my-game-shot1.svg` and `assets/projects/my-game-shot2.svg`. Covers look best at **800×800** (they are cropped to fill the card); screenshots at **1200×675**. SVG, PNG, JPG and WebP all work — update the file names in `data.js` if you change extensions.
+Each game in `js/data.js` lists its two screenshots explicitly with `shots`, so covers and screenshots can use any names or formats (SVG, PNG, JPG, WebP). If `shots` is omitted, a project whose `image` is `assets/projects/my-game.png` resolves `{{shot1}}` and `{{shot2}}` to `assets/projects/my-game-shot1.png` and `assets/projects/my-game-shot2.png`. Covers are cropped to fill the card; landscape images around **1400px wide** and screenshots around **1200–1400px wide (16:9)** work well.
+
+Game artwork in `assets/projects/` comes from the official [Nextwave Multimedia](https://www.nextwavemultimedia.com/) game pages (WCC, WCC2 and WCC3) and [MindGymm](https://mindgymm.com/) (landing page artwork, key art and official game illustrations). It is used here to describe the games Dhanush worked on; all rights remain with the respective owners. The MindGymm game-roster image is a montage of the platform's official illustrations.
 
 ### Mosaic layout
 
-The desktop grid has 3 equal columns and 20px gaps; mobile is a single column. Mix `wide` and `high` cards so the rows fill without gaps — the supplied 8 games and 6 apps are balanced for this grid. Adding or removing projects may require adjusting the flags.
+The desktop grid has 3 equal columns and 20px gaps; mobile is a single column. Mix `wide` and `high` cards so the rows fill without gaps — the 4 game cards (one `wide`, one `high`, two standard) and 6 sample app cards are balanced for this grid. Adding or removing projects may require adjusting the flags.
+
+### Replacing the sample projects
+
+The **Other projects** section still includes a `placeholderNote` in `js/data.js`, which renders a visible notice on the page and inside every project dialog. When you replace the sample entries with your own projects:
+
+1. Update `projects` and the section `intro` / `footnoteHtml`.
+2. Remove the section's `placeholderNote` so the notices disappear.
+3. Add your own cover and screenshots under `assets/projects/` (and list them in `shots` if the filenames don't follow the `-shot1` / `-shot2` pattern).
+
+The Games section no longer has a `placeholderNote` because it now lists real titles.
+
+The résumé does not list languages or hobbies, so those arrays are empty and their sections are omitted from the Resume page. Add entries to bring them back.
 
 ## Styling notes
 
 - Design tokens (backgrounds, text, font stack) are CSS custom properties at the top of `css/style.css`.
 - The font is **Karla** loaded from Google Fonts. For offline use, self-host the font and swap the `<link>` in `index.html`.
 - Breakpoint: `620px`. Below it the nav wraps, projects become one column, and page text is justified (matching the reference).
-- The resume **Print / Save as PDF** button calls `window.print()`. Print styles hide the header, footer, portrait, buttons and project dialogs and render a clean black-on-white document. If you prefer linking to a real PDF, replace the button with an `<a href="…pdf">`.
+- The resume **Print / Save as PDF** button calls `window.print()`. Print styles hide the header, footer, portrait, buttons and project dialogs, render a clean black-on-white document, and fit the current résumé on one A4 page. If you prefer linking to a real PDF, replace the button with an `<a href="…pdf">`.
 - `prefers-reduced-motion` is respected; dialogs support `Esc`, overlay click, focus trapping and restore focus to the card that opened them.
 
 ## Deploying

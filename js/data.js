@@ -1,40 +1,49 @@
 /* ==========================================================================
    Portfolio content — edit this file to make the site yours.
    --------------------------------------------------------------------------
+   • Profile, About, Resume and Contact are populated from "resume 2026.pdf".
+   • Games features real titles and official artwork from Nextwave Multimedia
+     (WCC series 1–3) and MindGymm (IACG Multimedia College).
+   • Other projects are still sample placeholders (see placeholderNote) until
+     real apps or tools are added.
    • {{years}} in any text is replaced by years since owner.careerStart.
-   • {{shot1}} / {{shot2}} inside a project's html are replaced by
-     "<image name>-shot1.svg" and "<image name>-shot2.svg".
+   • {{shot1}} / {{shot2}} inside a project's html use the project's `shots`
+     array when set, otherwise "<image name>-shot1.<ext>" / "-shot2.<ext>".
    • Project html is rendered as-is; everything else is escaped for safety.
    • accent colours must be 6-digit hex (used for the title bar + dialog).
    ========================================================================== */
 
 window.PORTFOLIO_DATA = {
   owner: {
-    name: "Alex Carter",
-    role: "Full-stack & game developer",
-    email: "hello@alexcarter.dev",
-    careerStart: 2017,
+    name: "Dhanush S.",
+    role: "Game Developer",
+    email: "dhanushsairam@gmail.com",
+    careerStart: 2022,
+    // Generic pixel-art avatar (placeholder — replace with your own image).
     avatar: "assets/avatar.svg",
-    // Footer credit: "Portfolio by Alex Carter". Set repoUrl to link the word
+    // Footer credit: "Portfolio by Dhanush S.". Set repoUrl to link the word
     // "Portfolio" to your repository, or leave it empty for plain text.
-    repoUrl: "https://github.com/",
+    repoUrl: "",
   },
 
   /* ------------------------------ About me ------------------------------ */
 
   aboutHtml: `
     <p>
-      I'm <strong>Alex Carter</strong>, a full-stack and game developer with {{years}} years of experience.
-      I love discussing, designing and developing apps and games in general.
+      I'm <strong>Dhanush S.</strong>, a game developer based in Chennai, Tamil Nadu, with over 3 years of
+      experience working with the <strong>Unity</strong> game engine. I'm also familiar with other engines such as
+      Raylib, Godot and GDevelop.
     </p>
     <p>
-      I've worked on <a href="#/game-projects">games</a> (both commercial and non-commercial), on
-      <a href="#/other-projects">websites and apps</a>, and enjoyed some tech stacks at a few places.
+      I'm skilled at creating and implementing new features, optimizing game performance, and debugging and fixing
+      bugs. At <strong>Nextwave Multimedia</strong> I worked on the <strong>World Cricket Championship</strong> series
+      (1–3), and I've also built VR, AR and multiplayer titles and prototypes of new mechanics.
     </p>
     <p>
-      I'm currently working as a freelance game developer at <strong>Northlight Games</strong>.
-      You can reach me at <a href="mailto:hello@alexcarter.dev">hello@alexcarter.dev</a> or
-      <a href="#/contact">through here</a>.
+      I'm currently a Game Developer at <strong>IACG Multimedia College</strong> in Hyderabad, building
+      cognitive-training games for the <a href="#/game-projects">MindGymm</a> platform. Want to talk about a role or a
+      game idea? Email me at <a href="mailto:dhanushsairam@gmail.com">dhanushsairam@gmail.com</a> or
+      <a href="#/contact">get in touch here</a>.
     </p>
   `,
 
@@ -43,273 +52,153 @@ window.PORTFOLIO_DATA = {
   games: {
     title: "Games",
     intro:
-      "Here are some games I've created — released, in development, made during game jams, or built to sharpen my skills with Unity.",
+      "A look at the games and platforms I've contributed to: mobile cricket titles from the World Cricket Championship series and cognitive-training games built for MindGymm.",
     footnoteHtml:
-      'More prototypes and jam entries (including the ones I\'m less proud of) live on <a href="https://itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>.',
+      'Screenshots and key art are official assets from <a href="https://www.nextwavemultimedia.com/" target="_blank" rel="noopener noreferrer">Nextwave Multimedia</a> and <a href="https://mindgymm.com/" target="_blank" rel="noopener noreferrer">MindGymm</a>. Familiar engines: Unity, Raylib, Godot and GDevelop. <a href="#/contact">Get in touch</a> if you\'d like to know more about my work.',
     projects: [
       {
-        id: "hollow-creek",
-        name: "Hollow Creek",
-        accent: "#9e2a1f",
-        image: "assets/projects/hollow-creek.svg",
-        high: true,
-        meta: "In development · Unity · C# · PC",
-        html: `
-          <div class="paragraph">
-            <strong>Hollow Creek</strong> is a first-person survival horror game set in a flooded research station that was abandoned in a hurry. Scavenge for tools and weapons, keep the generators alive and find a way out before the water — or what lives in it — finds you first.
-          </div>
-          <div class="paragraph">
-            <div class="shot-grid">
-              <img src="{{shot1}}" alt="Hollow Creek — flooded corridor artwork">
-              <img src="{{shot2}}" alt="Hollow Creek — darkness artwork">
-            </div>
-          </div>
-          <div class="paragraph">
-            <strong>Main features</strong>
-            <ul>
-              <li>Reusable first-person controller with physics interaction, inventory and weighty weapon handling</li>
-              <li>PS1-inspired pixelated rendering wrapped around a modern lighting and fog pipeline</li>
-              <li>Reactive creature behaviour that tracks noise, light and the doors you leave open</li>
-            </ul>
-          </div>
-          <div class="paragraph">
-            <div class="notice">
-              Wishlist on <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">Steam</a> — launching 2027.
-            </div>
-          </div>
-        `,
-      },
-      {
-        id: "copper-squad",
-        name: "Copper Squad",
-        accent: "#d96a17",
-        image: "assets/projects/copper-squad.svg",
+        id: "wcc2",
+        name: "World Cricket Championship 2",
+        accent: "#2438c8",
+        image: "assets/projects/wcc2-cover.jpg",
+        shots: ["assets/projects/wcc2-shot1.jpg", "assets/projects/wcc2-shot2.jpg"],
         wide: true,
-        meta: "Released 2025 · Unity · C# · Steam (PC)",
+        meta: "2015 · Mobile cricket · Nextwave Multimedia",
         html: `
           <div class="paragraph">
-            <strong>Copper Squad</strong> is Rainbow Six meets Hotline Miami: a cooperative tactical shooter where you and your squad sketch plans on a shared real-time drawing board before trying to execute them without a single shot going to waste.
+            <strong>World Cricket Championship 2 (WCC2)</strong> is the breakout sequel in Nextwave Multimedia's mobile cricket franchise, with 28 international and domestic teams, 42 stadiums and more than 150 batting strokes. I worked on the <strong>WCC series (1–3)</strong> as a Trainee Game Developer at Nextwave Multimedia.
           </div>
           <div class="paragraph">
             <div class="shot-grid">
-              <img src="{{shot1}}" alt="Copper Squad — planning overlay artwork">
-              <img src="{{shot2}}" alt="Copper Squad — tactical overlay artwork">
+              <img src="{{shot1}}" alt="World Cricket Championship 2 — in-match batting gameplay">
+              <img src="{{shot2}}" alt="World Cricket Championship 2 — iconic cricket stadiums artwork">
             </div>
           </div>
           <div class="paragraph">
-            <strong>Main features</strong>
+            <strong>Highlights</strong>
             <ul>
-              <li>Online co-op built on Netcode for GameObjects and Steam game servers</li>
-              <li>Top-down view with real-time freeform planning tools, pings and voice chat</li>
-              <li>Fast, punchy gunplay with short, readable encounters that reward coordination</li>
+              <li>28 teams and 42 stadiums with cinematic cameras and real-time lighting</li>
+              <li>150+ strokes, from the helicopter shot to the upper-cut and Dil-scoop</li>
+              <li>Career mode, 11+ tournaments, and 1v1 online and local Rivals multiplayer</li>
             </ul>
           </div>
           <div class="paragraph">
             <div class="notice">
-              Out now on <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">Steam</a>.
+              Official game page: <a href="https://www.nextwavemultimedia.com/games/wcc2" target="_blank" rel="noopener noreferrer">Nextwave Multimedia</a> · <a href="https://play.google.com/store/apps/details?id=com.nextwave.wcc2" target="_blank" rel="noopener noreferrer">Google Play</a>.
             </div>
           </div>
         `,
       },
       {
-        id: "ferris-days",
-        name: "Ferris Days",
-        accent: "#2b7de0",
-        image: "assets/projects/ferris-days.svg",
+        id: "wcc3",
+        name: "World Cricket Championship 3",
+        accent: "#6a28c9",
+        image: "assets/projects/wcc3-cover.jpg",
+        shots: ["assets/projects/wcc3-shot1.jpg", "assets/projects/wcc3-shot2.jpg"],
         high: true,
-        meta: "Released 2025 · Unity · C# · Steam (PC)",
+        meta: "2020 · Mobile cricket · Nextwave Multimedia",
         html: `
           <div class="paragraph">
-            <strong>Ferris Days</strong> is a cozy fairground restoration sim. Recycle 75,928 pieces of junk, hunt down missing parts and repair every attraction until the lights come back on — then sit back and watch the rides turn again.
+            <strong>World Cricket Championship 3 (WCC3)</strong> is the next-generation mobile cricket sim from Nextwave Multimedia, with motion-captured batting, bowling and fielding, multilingual commentary, a redesigned Career Mode and real-time 1v1 multiplayer. I worked on the <strong>WCC series (1–3)</strong> at Nextwave Multimedia.
           </div>
           <div class="paragraph">
             <div class="shot-grid">
-              <img src="{{shot1}}" alt="Ferris Days — ferris wheel artwork">
-              <img src="{{shot2}}" alt="Ferris Days — fairground artwork">
+              <img src="{{shot1}}" alt="World Cricket Championship 3 — player auction artwork">
+              <img src="{{shot2}}" alt="World Cricket Championship 3 — new stadiums artwork">
             </div>
           </div>
           <div class="paragraph">
-            <strong>Main highlights</strong>
+            <strong>Highlights</strong>
             <ul>
-              <li>A tactile cleanup loop with hundreds of interactive objects on screen at once</li>
-              <li>Repair and upgrade progression that brings the whole park back to life, ride by ride</li>
-              <li>Built in two months so it could ship alongside the tidy-up genre wave</li>
+              <li>Hundreds of motion-captured batting, bowling and fielding actions</li>
+              <li>Career Mode, 42 stadiums and commentary in English, Hindi, Tamil, Telugu and more</li>
+              <li>Google Play Users' Choice 2020, IGDC Studio Game of the Year 2020 and Gamexx Gold (Simulation, 2021)</li>
             </ul>
           </div>
           <div class="paragraph">
             <div class="notice">
-              Out now on <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">Steam</a>.
+              Official game page: <a href="https://www.nextwavemultimedia.com/games/wcc3" target="_blank" rel="noopener noreferrer">Nextwave Multimedia</a> · <a href="https://play.google.com/store/apps/details?id=com.nextwave.wcc3" target="_blank" rel="noopener noreferrer">Google Play</a>.
             </div>
           </div>
         `,
       },
       {
-        id: "pocket-arcade",
-        name: "Pocket Arcade",
-        accent: "#e03a18",
-        image: "assets/projects/pocket-arcade.svg",
-        meta: "2019–2021 · Unity · C# · Android",
+        id: "wcc",
+        name: "World Cricket Championship",
+        accent: "#0f7a4a",
+        image: "assets/projects/wcc1-cover.jpg",
+        shots: ["assets/projects/wcc1-shot1.jpg", "assets/projects/wcc1-shot2.jpg"],
+        meta: "2011 · Mobile cricket · Nextwave Multimedia",
         html: `
           <div class="paragraph">
-            <strong>Pocket Arcade</strong> is a handful of tiny hyper-casual games built in two-week sprints with publishers like Voodoo and Homa. Silly, instant, and a crash course in reading CPI spreadsheets.
+            <strong>World Cricket Championship (WCC)</strong> is the original 2011 title that started Nextwave Multimedia's mobile cricket franchise. It packs three game modes, 32 cricket shots and T20 and ODI World Cups into a pick-up-and-play cricket game. I worked on the <strong>WCC series (1–3)</strong> at Nextwave Multimedia.
           </div>
           <div class="paragraph">
             <div class="shot-grid">
-              <img src="{{shot1}}" alt="Pocket Arcade — mini game artwork">
-              <img src="{{shot2}}" alt="Pocket Arcade — arcade artwork">
+              <img src="{{shot1}}" alt="World Cricket Championship — batting gameplay">
+              <img src="{{shot2}}" alt="World Cricket Championship — bowling gameplay">
             </div>
           </div>
           <div class="paragraph">
-            <strong>What's inside</strong>
+            <strong>Highlights</strong>
             <ul>
-              <li>Five prototypes: <strong>Tile Rush</strong>, <strong>Hook &amp; Ladder</strong>, <strong>Bubble Bistro</strong>, <strong>Shop Drop</strong> and <strong>Lift Off</strong></li>
-              <li>One-thumb controls, twenty-second sessions and rewarded-ad loops tuned for low cost per install</li>
-              <li>Rapid art and tuning passes in Blender and Photoshop, usually finished the night before a publisher review</li>
-            </ul>
-          </div>
-          <div class="paragraph">
-            <div class="notice yellow">
-              These builds are no longer on Google Play — the store's yearly target-API treadmill eventually won.
-            </div>
-          </div>
-        `,
-      },
-      {
-        id: "neon-drift",
-        name: "Neon Drift",
-        accent: "#6d33d6",
-        image: "assets/projects/neon-drift.svg",
-        meta: "2022 · Unity · C# · Android",
-        html: `
-          <div class="paragraph">
-            <strong>Neon Drift</strong> is an endless neon runner through procedurally generated rooftops, with an original synthwave soundtrack that pulses in time with the world.
-          </div>
-          <div class="paragraph">
-            <div class="shot-grid">
-              <img src="{{shot1}}" alt="Neon Drift — synthwave sunset artwork">
-              <img src="{{shot2}}" alt="Neon Drift — grid horizon artwork">
-            </div>
-          </div>
-          <div class="paragraph">
-            <strong>Main features</strong>
-            <ul>
-              <li>Infinite, procedurally generated runs built from hand-tuned obstacle patterns</li>
-              <li>Combo scoring, unlockable trails and daily challenges for the "one last try" crowd</li>
-              <li>Collectibles, weapons and leaderboards wired into Google Play Games</li>
-              <li>Monetised through rewarded ads with Unity Ads</li>
-            </ul>
-          </div>
-          <div class="paragraph">
-            <div class="notice yellow">
-              No longer available on the Play Store; a browser build may return one day.
-            </div>
-          </div>
-        `,
-      },
-      {
-        id: "hop-and-climb",
-        name: "Hop & Climb",
-        accent: "#1ea85c",
-        image: "assets/projects/hop-and-climb.svg",
-        meta: "2018 · Unity · C# · Android & iOS",
-        html: `
-          <div class="paragraph">
-            <strong>Hop &amp; Climb</strong> is a one-tap mountain climber: tap left or right to hop up a procedurally generated peak while dodging whatever the mountain throws at you.
-          </div>
-          <div class="paragraph">
-            <div class="shot-grid">
-              <img src="{{shot1}}" alt="Hop & Climb — mountain artwork">
-              <img src="{{shot2}}" alt="Hop & Climb — summit artwork">
-            </div>
-          </div>
-          <div class="paragraph">
-            <strong>Main features</strong>
-            <ul>
-              <li>Procedural peaks that never repeat, with a difficulty curve that keeps climbing</li>
-              <li>High-score tables with optional Facebook login to compare runs and invite friends</li>
-              <li>Low-poly art style modelled and textured in Blender</li>
-              <li>Banner and rewarded ads through Unity Ads</li>
-            </ul>
-          </div>
-          <div class="paragraph">
-            <div class="notice yellow">
-              Retired from the app stores in 2021 when store requirements moved on.
-            </div>
-          </div>
-        `,
-      },
-      {
-        id: "grapple-point",
-        name: "Grapple Point",
-        accent: "#4f6fa5",
-        image: "assets/projects/grapple-point.svg",
-        meta: "2020 · Unity · C# · PC prototype",
-        html: `
-          <div class="paragraph">
-            <strong>Grapple Point</strong> is an FPS prototype built around a single idea: a grappling hook that preserves momentum and makes you feel clever. It was the second of three polished prototypes I challenged myself to ship in three months, to showcase my technical work to studios.
-          </div>
-          <div class="paragraph">
-            <div class="shot-grid">
-              <img src="{{shot1}}" alt="Grapple Point — grappling hook artwork">
-              <img src="{{shot2}}" alt="Grapple Point — anchor artwork">
-            </div>
-          </div>
-          <div class="paragraph">
-            <strong>Main features</strong>
-            <ul>
-              <li>Satisfying push-and-pull grappling that rewards swinging and slingshot momentum</li>
-              <li>LODs, triplanar shaders, object pooling and a small decoupled messaging layer</li>
-              <li>Enemy encounters, blaster and level art produced in Blender and Substance Painter</li>
+              <li>Three game modes: World Cricket Championship, World Premier League and Super Fantasy Cricket League</li>
+              <li>32 batting shots, slow-motion sixes, T20 and ODI World Cups, Test matches, Super Over and Super Chase</li>
+              <li>Asynchronous multiplayer challenges, 3D graphics, professional commentary and action replays</li>
             </ul>
           </div>
           <div class="paragraph">
             <div class="notice">
-              Windows build available on <a href="https://itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>. Source code on <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>.
+              Official game page: <a href="https://www.nextwavemultimedia.com/games/wcc1" target="_blank" rel="noopener noreferrer">Nextwave Multimedia</a> · <a href="https://play.google.com/store/apps/details?id=com.nextwave.wcc_lt" target="_blank" rel="noopener noreferrer">Google Play</a>.
             </div>
           </div>
         `,
       },
       {
-        id: "skyline-striker",
-        name: "Skyline Striker",
-        accent: "#b0720c",
-        image: "assets/projects/skyline-striker.svg",
-        wide: true,
-        meta: "2020 · Unity · C# · WebGL prototype",
+        id: "mindgymm",
+        name: "MindGymm",
+        accent: "#e3892b",
+        image: "assets/projects/mindgymm-cover.jpg",
+        shots: ["assets/projects/mindgymm-shot1.jpg", "assets/projects/mindgymm-shot2.jpg"],
+        meta: "Unity WebGL · Cognitive training · IACG Multimedia College",
         html: `
           <div class="paragraph">
-            <strong>Skyline Striker</strong> is a 2D cinematic platformer with parkour moves, stealth AI and scripted set pieces — the opening shot of the three-prototype challenge.
+            <strong>MindGymm</strong> is a cognitive-training platform built as a CSR initiative by IACG Multimedia College. As a Game Developer at IACG, I contributed to the Unity/WebGL games behind its daily practice sessions.
           </div>
           <div class="paragraph">
             <div class="shot-grid">
-              <img src="{{shot1}}" alt="Skyline Striker — pixel skyline artwork">
-              <img src="{{shot2}}" alt="Skyline Striker — rooftop run artwork">
+              <img src="{{shot1}}" alt="MindGymm — official artwork for eight platform games, including Memory Match, ArrowMath and Follow That Fish">
+              <img src="{{shot2}}" alt="MindGymm — official key art: Train the skills behind better learning">
             </div>
           </div>
           <div class="paragraph">
-            <strong>Main features</strong>
+            The platform turns cognitive exercises into short, colourful challenges across memory, attention, speed, language, math, problem solving, flexibility and spatial reasoning. Games, difficulty and challenge selection adapt to each learner, with progress tracked across structured daily practice.
+          </div>
+          <div class="paragraph">
+            <strong>Highlights</strong>
             <ul>
-              <li>Run, jump, slide, climb and wall-jump with hand-tuned animation curves</li>
-              <li>Stealth patrols and scripted intro/outro sequences that set the mood</li>
-              <li>3D models built in Blender and flattened into crisp pixel art with Aseprite</li>
+              <li>A roster of Unity WebGL mini-games spanning memory, attention, speed, language, math, problem solving, flexibility and spatial skills</li>
+              <li>Built for structured daily practice, with adaptive game selection and difficulty for each learner</li>
+              <li>Desktop-first browser experience with progress tracking and an analytics dashboard for classrooms and institutes</li>
             </ul>
           </div>
           <div class="paragraph">
             <div class="notice">
-              Playable in your browser on <a href="https://itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>. Source code on <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>.
+              Official platform: <a href="https://mindgymm.com/" target="_blank" rel="noopener noreferrer">mindgymm.com</a>.
             </div>
           </div>
         `,
       },
     ],
   },
-
   /* ----------------------------- Other projects ----------------------------- */
 
   other: {
-    title: "Apps & tools",
+    title: "Other projects",
     intro:
-      "The following are apps and tools I've made, shipped, or heavily contributed to outside of games.",
+      "Apps, tools and experiments I build outside of game development will live here.",
+    placeholderNote:
+      "No other projects are listed yet. These six cards are sample placeholders used to demonstrate the layout — they are not actual apps or tools I've made.",
     footnoteHtml: "",
     projects: [
       {
@@ -511,134 +400,105 @@ window.PORTFOLIO_DATA = {
   resume: {
     introHtml: `
       <p>
-        I'm an experienced developer based in Bristol, UK. After graduating with a computer science degree in 2016,
-        I've spent {{years}} years building games, full-stack products and the tools in between.
+        I'm <strong>Dhanush S.</strong>, a game developer based in Chennai, Tamil Nadu, with over 3 years of
+        experience working with the Unity game engine. I'm also familiar with Raylib, Godot and GDevelop.
       </p>
       <p>
-        I love teamwork, and I love working in small companies where everyone knows each other and everyone's work matters.
+        I'm skilled at creating and implementing new features, optimizing game performance, and debugging and fixing
+        bugs. I've developed cognitive-skill games from scratch, VR, AR and multiplayer titles, and prototypes of new
+        mechanics.
       </p>
       <p>
-        Right now I'm running a one-person game studio, <strong>Northlight Games</strong>.
-      </p>
-      <p>
-        Besides development, I'm passionate about video games (obviously), and I love cinema, hiking and cycling.
+        I'm looking to bring my skills and passion for game development to a challenging new role.
       </p>
     `,
     experience: [
       {
         role: "Game Developer",
-        company: "Northlight Games",
-        period: "2023 – Present",
+        company: "IACG Multimedia College, Hyderabad",
+        period: "December 2025 – Present",
         bullets: [
-          "Designing and developing commercial games, from first prototype to store page.",
-          "- Working on <strong>Hollow Creek</strong>, launching in 2027 on Steam.",
-          "- Released <strong>Ferris Days</strong>, available now on Steam.",
-          "- Released <strong>Neon Drift</strong> and a batch of hyper-casual titles on Android.",
+          "Developed games for MindGymm, a cognitive-training platform, from scratch.",
+          "Implemented new features and mechanics to enhance gameplay.",
+          "Pitched game ideas and developed them into full-fledged games.",
         ],
-        stack: "Unity · C# · Blender · Aseprite · Photoshop · FMOD",
+        stack: "Unity",
       },
       {
-        role: "Frontend Developer",
-        company: "Meridian Labs",
-        period: "2021 – 2023",
+        role: "Game Developer",
+        company: "Chillout Studio Pvt. Ltd., Manali",
+        period: "May 2024 – July 2025",
         bullets: [
-          "Built a dashboard and shared component system used across three internal products.",
-          "Introduced end-to-end tests and visual regression checks to the release pipeline.",
+          "Developed and implemented new features in Unity-based games.",
+          "Made VR, AR and multiplayer games.",
+          "Debugged and resolved various bugs to ensure smooth gameplay.",
         ],
-        stack: "React · TypeScript · Vite · Playwright · Azure DevOps",
+        stack: "Unity · VR · AR · Multiplayer",
       },
       {
-        role: "Backend Developer",
-        company: "Corvid Systems",
-        period: "2019 – 2021",
+        role: "Trainee Game Developer",
+        company: "Nextwave Multimedia Pvt. Ltd., Chennai",
+        period: "June 2022 – October 2023",
         bullets: [
-          "Added features, fixed bugs and improved performance across a fleet of backend services.",
-          "Worked in a microservice architecture running on Kubernetes with Helm charts.",
+          "Contributed to the World Cricket Championship (WCC) series (1–3).",
+          "Developed a couple of games from scratch.",
+          "Found and fixed critical bugs.",
+          "Prototyped and implemented new mechanics.",
         ],
-        stack: ".NET · PostgreSQL · Elasticsearch · Keycloak · Kubernetes · Helm",
-      },
-      {
-        role: "Full-stack Developer",
-        company: "Bluebird Studio",
-        period: "2017 – 2019",
-        bullets: [
-          "Designed and shipped frontend and backend features, plus new search and mobile APIs.",
-          "Redesigned the booking and subscription workflows, and improved CI and test coverage.",
-          "Mentored two junior developers and ran the team's rotating scrum rituals.",
-        ],
-        stack: "C# · ASP.NET MVC · Web API · SQL Server · Azure · JavaScript · Jenkins",
+        stack: "Unity",
       },
     ],
     skills: [
       {
-        title: "Languages",
-        items: ["C#", "JavaScript", "TypeScript", "SQL", "HTML & CSS"],
+        title: "Game engines",
+        items: ["Unity Game Engine", "Raylib", "Godot", "GDevelop"],
       },
       {
-        title: "Game development",
-        items: ["Unity", "Blender", "Aseprite", "Photoshop", "FMOD", "Level design"],
+        title: "Core skills",
+        items: ["Game Feature Implementation", "Performance Optimization", "Debugging & Bug Fixing", "Prototyping"],
       },
       {
-        title: "Tools & platforms",
-        items: [".NET", "Node.js", "PostgreSQL", "Redis", "Docker", "Kubernetes", "Azure", "Git"],
-      },
-      {
-        title: "Web & full-stack",
-        items: ["React", "Vue", "Vite", "ASP.NET", "Playwright", "Figma"],
+        title: "Game types",
+        items: ["Cognitive Skill Games", "VR", "AR", "Multiplayer Games"],
       },
     ],
     education: [
       {
-        school: "Riverside University — 2017",
-        degree: "M.Sc. Computer Science",
-        note: "Specialised in distributed systems and computer graphics.",
-      },
-      {
-        school: "Kingsbridge University — 2015",
-        degree: "B.Sc. Computer Science",
-        note: "Specialised in software engineering.",
+        school: "SRM Institute of Science and Technology, Vadapalani",
+        degree: "B.Tech in Computer Science and Engineering",
+        note: "2017 – 2021",
       },
     ],
-    languages: [
-      { name: "English", note: "Native speaker (with a slightly suspicious accent on Mondays)" },
-      { name: "French", note: "Conversational — good enough to order dinner and argue about films" },
-      { name: "German", note: "Basic conversation, improving slowly" },
-    ],
-    interests: [
-      {
-        title: "I ♥ Video games",
-        text: "Some of my all-time favourites: Dark Souls, S.T.A.L.K.E.R., Hunt: Showdown and Into the Breach. I love playing them, talking about them, studying them and designing them.",
-      },
-      {
-        title: "I ♥ Cinema",
-        text: "Denis Villeneuve and Bong Joon-ho on repeat. Also a long-running TV habit: Breaking Bad, Fargo, Severance and anything with a good score.",
-      },
-      {
-        title: "I ♥ Making things",
-        text: "Sketching UI ideas, printing small 3D parts, and slowly getting better at pixel art.",
-      },
-      {
-        title: "I ♥ The outdoors",
-        text: "Cycling, long-distance hiking and running — anything that gets me outside after a week at the keyboard.",
-      },
-      {
-        title: "I ♥ Travel",
-        text: "Ireland, Iceland, Japan, Portugal, Scotland, California… hopefully the list keeps growing.",
-      },
-    ],
+    // Not included in the résumé — add entries to show these sections again.
+    languages: [],
+    interests: [],
   },
 
   /* ------------------------------- Contact ------------------------------ */
 
   contact: {
     intro:
-      "Want to talk about a project, a role or a game idea? My inbox is always open — I usually reply within a day or two.",
+      "Want to talk about a role, a project or a game idea? Reach out by email or phone, or connect on LinkedIn.",
     links: [
-      { label: "Email", value: "hello@alexcarter.dev", href: "mailto:hello@alexcarter.dev", icon: "mail" },
-      { label: "GitHub", value: "github.com/alexcarter", href: "https://github.com/", icon: "github", external: true },
-      { label: "LinkedIn", value: "linkedin.com/in/alexcarter", href: "https://www.linkedin.com/", icon: "linkedin", external: true },
-      { label: "itch.io", value: "alexcarter.itch.io", href: "https://itch.io/", icon: "itch", external: true },
-      { label: "X", value: "@alexcarter", href: "https://x.com/", icon: "x", external: true },
+      {
+        label: "Email",
+        value: "dhanushsairam@gmail.com",
+        href: "mailto:dhanushsairam@gmail.com",
+        icon: "mail",
+      },
+      {
+        label: "Phone",
+        value: "+91 63801 22254",
+        href: "tel:+916380122254",
+        icon: "phone",
+      },
+      {
+        label: "LinkedIn",
+        value: "linkedin.com/in/dhanush-sairam-2714a51b3",
+        href: "https://www.linkedin.com/in/dhanush-sairam-2714a51b3/",
+        icon: "linkedin",
+        external: true,
+      },
     ],
   },
 };
