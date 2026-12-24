@@ -1,6 +1,6 @@
 /* ==========================================================================
    Portfolio — vanilla JS single-page app (no build step, no dependencies)
-   - Hash router: #/  #/game-projects  #/other-projects  #/resume  #/contact
+   - Hash router: #/  #/game-projects  #/resume  #/contact
    - Renders pages from window.PORTFOLIO_DATA (see js/data.js)
    - Accessible project dialog: focus trap, Esc / overlay click to close
    ========================================================================== */
@@ -78,8 +78,6 @@
     return out;
   }
 
-  const allProjects = () => [...DATA.games.projects, ...DATA.other.projects];
-
   /* ------------------------------ page templates ------------------------------ */
 
   function pageAbout() {
@@ -106,18 +104,14 @@
       </button>`;
   }
 
-  function pageProjects(sectionKey) {
-    const section = DATA[sectionKey];
+  function pageGames() {
+    const section = DATA.games;
     const cards = section.projects.map(cardHtml).join("");
     const footnote = section.footnoteHtml ? `<div class="page-footnote">${fill(section.footnoteHtml)}</div>` : "";
-    const note = section.placeholderNote
-      ? `<div class="placeholder-note" role="note">${esc(section.placeholderNote)}</div>`
-      : "";
     return `
       <section class="page-projects">
         <h1>${esc(section.title)}</h1>
         <div class="page-intro">${fill(section.intro)}</div>
-        ${note}
         <div class="projects-list">${cards}</div>
         ${footnote}
       </section>`;
@@ -245,9 +239,7 @@
       case "/":
         return pageAbout();
       case "/game-projects":
-        return pageProjects("games");
-      case "/other-projects":
-        return pageProjects("other");
+        return pageGames();
       case "/resume":
         return pageResume();
       case "/contact":
@@ -264,8 +256,6 @@
         return `${name} — ${DATA.owner.role}`;
       case "/game-projects":
         return `${DATA.games.title} — ${name}`;
-      case "/other-projects":
-        return `${DATA.other.title} — ${name}`;
       case "/resume":
         return `Resume — ${name}`;
       case "/contact":
@@ -349,12 +339,8 @@
   }
 
   function openProject(id) {
-    const project = allProjects().find((p) => p.id === id);
+    const project = DATA.games.projects.find((p) => p.id === id);
     if (!project) return;
-    const section = DATA.games.projects.includes(project) ? DATA.games : DATA.other;
-    const placeholderNote = section.placeholderNote
-      ? `<div class="notice yellow dialog-placeholder">${esc(section.placeholderNote)}</div>`
-      : "";
 
     const previousFocus = document.activeElement;
     lastFocused = previousFocus;
@@ -367,7 +353,6 @@
         <button class="dialog-close" type="button" data-modal-close aria-label="Close dialog">${ICONS.close}</button>
         <div class="dialog-content">
           ${project.meta ? `<div class="dialog-meta">${esc(project.meta)}</div>` : ""}
-          ${placeholderNote}
           ${fill(project.html, project)}
           <div class="dialog-bottom">
             <button class="dialog-close-button" type="button" data-modal-close>Close</button>

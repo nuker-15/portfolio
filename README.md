@@ -2,7 +2,7 @@
 
 A minimal, dark portfolio site in **plain HTML, CSS and JavaScript** — no frameworks, no build step, no dependencies to install. The visual language (palette, type scale, 3-column project mosaic, accent-coloured project dialogs, resume and print layout) follows [schouffy.github.io](https://schouffy.github.io/#/), with original artwork.
 
-> **Content status:** Profile, About, Resume and Contact are populated from `resume 2026.pdf`, and profile facts were extended with the user's WCC (Nextwave Multimedia) and MindGymm (IACG Multimedia College) work. The **Games** page lists 22 real titles — World Cricket Championship 1–3 (Nextwave Multimedia) and 19 MindGymm cognitive-training games (IACG Multimedia College) — with official artwork, real gameplay screenshots and detail dialogs. **Other projects** still uses clearly labelled sample placeholders, and `assets/avatar.svg` is a generic pixel-art avatar. Replace those before publishing.
+> **Content status:** Profile, About, Resume and Contact are populated from `resume 2026.pdf`, and profile facts were extended with the user's WCC (Nextwave Multimedia) and MindGymm (IACG Multimedia College) work. The **Games** page lists 22 real titles — World Cricket Championship 1–3 (Nextwave Multimedia) and 19 MindGymm cognitive-training games (IACG Multimedia College) — with official artwork, real gameplay screenshots and detail dialogs. `assets/avatar.svg` is a generic pixel-art avatar; replace it before publishing.
 
 ## Pages
 
@@ -10,7 +10,6 @@ A minimal, dark portfolio site in **plain HTML, CSS and JavaScript** — no fram
 | --- | --- |
 | `#/` | About me — intro and portrait |
 | `#/game-projects` | Games — 22 real titles (World Cricket Championship 1–3 and 19 MindGymm games) with detail dialogs |
-| `#/other-projects` | Other projects — 6 sample placeholder cards with detail dialogs |
 | `#/resume` | Resume — experience, skills and education, plus a **Print / Save as PDF** button |
 | `#/contact` | Contact — email, phone and LinkedIn |
 | anything else | 404 page |
@@ -39,7 +38,7 @@ Portfolio/
 │   └── app.js          Hash router, page templates, project dialogs, focus handling
 ├── assets/
 │   ├── avatar.svg      Portrait used on About, Resume and as the favicon
-│   └── projects/       Cover and screenshot images, plus sample SVG placeholders for Other projects
+│   └── projects/       Cover and screenshot images
 └── README.md
 ```
 
@@ -51,7 +50,7 @@ Everything text-related is in **`js/data.js`**. Edit it with any text editor and
 
 - **`owner`** — name, role, email, `careerStart` (year used to fill `{{years}}` placeholders), avatar path, and optional `repoUrl` for the footer credit. Leave `repoUrl` empty to remove the link.
 - **`aboutHtml`** — About page copy. HTML is allowed; use `{{years}}` for years of experience.
-- **`games` / `other`** — page title, intro, optional `placeholderNote` shown above the grid and at the top of each dialog, optional footnote, and a `projects` array. Each project has:
+- **`games`** — page title, intro, optional footnote, and a `projects` array. Each project has:
   - `id` — unique slug (used in `data-project` and for locating screenshots)
   - `name`, `accent` (6-digit hex), `meta` (small line shown at the top of the dialog)
   - `image` — cover path
@@ -71,17 +70,7 @@ Game artwork in `assets/projects/` comes from the official [Nextwave Multimedia]
 
 ### Mosaic layout
 
-The desktop grid has 3 equal columns and 20px gaps; mobile is a single column. Mix `wide` and `high` cards so the rows fill without gaps — the 22 game cards (one `wide`, one `high`, 20 standard) fill 8 full rows, and the 6 sample app cards are balanced for this grid. Adding or removing projects may require adjusting the flags.
-
-### Replacing the sample projects
-
-The **Other projects** section still includes a `placeholderNote` in `js/data.js`, which renders a visible notice on the page and inside every project dialog. When you replace the sample entries with your own projects:
-
-1. Update `projects` and the section `intro` / `footnoteHtml`.
-2. Remove the section's `placeholderNote` so the notices disappear.
-3. Add your own cover and screenshots under `assets/projects/` (and list them in `shots` if the filenames don't follow the `-shot1` / `-shot2` pattern).
-
-The Games section no longer has a `placeholderNote` because it now lists real titles.
+The desktop grid has 3 equal columns and 20px gaps; mobile is a single column. Mix `wide` and `high` cards so the rows fill without gaps — the 22 game cards (one `wide`, one `high`, 20 standard) fill 8 full rows. Adding or removing projects may require adjusting the flags.
 
 The résumé does not list languages or hobbies, so those arrays are empty and their sections are omitted from the Resume page. Add entries to bring them back.
 
