@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 27.8.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 160 112" style="enable-background:new 0 0 160 112;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#65CEAB;}
+	.st1{clip-path:url(#SVGID_00000041983965232561276570000009666107742208118679_);}
+	.st2{opacity:0.4;}
+	.st3{fill:#5CBC99;}
+	.st4{fill-rule:evenodd;clip-rule:evenodd;fill:#489381;}
+	.st5{fill-rule:evenodd;clip-rule:evenodd;fill:#EAEAEA;}
+	.st6{fill-rule:evenodd;clip-rule:evenodd;fill:#5C7FBC;}
+	.st7{fill-rule:evenodd;clip-rule:evenodd;fill:#FFB548;}
+	.st8{fill-rule:evenodd;clip-rule:evenodd;fill:#845640;}
+</style>
+<rect class="st0" width="160" height="112"/>
+<g>
+	<g>
+		<defs>
+			<rect id="SVGID_1_" x="0" width="160" height="112"/>
+		</defs>
+		<clipPath id="SVGID_00000000181052322875581710000014859117181822154666_">
+			<use xlink:href="#SVGID_1_"  style="overflow:visible;"/>
+		</clipPath>
+		<g style="clip-path:url(#SVGID_00000000181052322875581710000014859117181822154666_);">
+			<g class="st2">
+				<ellipse class="st3" cx="31.4" cy="2" rx="7.5" ry="9.4"/>
+				<ellipse class="st3" cx="55.4" cy="27.5" rx="7.5" ry="9.4"/>
+				<ellipse class="st3" cx="79.4" cy="53.1" rx="7.5" ry="9.4"/>
+				<ellipse class="st3" cx="11.4" cy="31.1" rx="7.5" ry="9.4"/>
+				<ellipse class="st3" cx="35.4" cy="56.7" rx="7.5" ry="9.4"/>
+				<ellipse class="st3" cx="59.4" cy="82.2" rx="7.5" ry="9.4"/>
+				<ellipse class="st3" cx="15.4" cy="85.8" rx="7.5" ry="9.4"/>
+				<ellipse class="st3" cx="39.4" cy="111.3" rx="7.5" ry="9.4"/>
+				<ellipse class="st3" cx="-4.6" cy="114.9" rx="7.5" ry="9.4"/>
+			</g>
+			<g class="st2">
+				<g>
+					<ellipse class="st3" cx="113.3" cy="5.4" rx="7.5" ry="9.4"/>
+					<ellipse class="st3" cx="137.2" cy="31.1" rx="7.5" ry="9.4"/>
+					<ellipse class="st3" cx="161.1" cy="56.8" rx="7.5" ry="9.4"/>
+					<ellipse class="st3" cx="93.2" cy="34.4" rx="7.5" ry="9.4"/>
+					<ellipse class="st3" cx="117.1" cy="60.1" rx="7.5" ry="9.4"/>
+					<ellipse class="st3" cx="141" cy="85.8" rx="7.5" ry="9.4"/>
+					<ellipse class="st3" cx="164.9" cy="111.5" rx="7.5" ry="9.4"/>
+					<ellipse class="st3" cx="73" cy="63.4" rx="7.5" ry="9.4"/>
+					<ellipse class="st3" cx="96.9" cy="89.1" rx="7.5" ry="9.4"/>
+					<ellipse class="st3" cx="120.9" cy="114.8" rx="7.5" ry="9.4"/>
+				</g>
+			</g>
+		</g>
+	</g>
+</g>
+<g>
+	<path class="st4" d="M125.5,103.4H33c-2,0-3.6-1.6-3.6-3.6V12.2c0-2,1.6-3.6,3.6-3.6h92.5c2,0,3.6,1.6,3.6,3.6v87.5
+		C129.1,101.8,127.5,103.4,125.5,103.4z"/>
+	<path class="st5" d="M123.3,103.4H33.4c-2.7,0-4.9-2.2-4.9-4.9v-85c0-2.7,2.2-4.9,4.9-4.9h89.9c2.7,0,4.9,2.2,4.9,4.9v85
+		C128.2,101.2,126,103.4,123.3,103.4z"/>
+</g>
+<circle class="st6" cx="78.4" cy="88.6" r="8.7"/>
+<path class="st7" d="M118.1,88.6c0,4.8-3.9,8.7-8.7,8.7s-8.7-3.9-8.7-8.7c0-3,1.5-5.6,3.7-7.1V63.1c-0.8-0.6-1.6-1.3-2.1-2.1H85.5
+	c-1.6,2.2-4.2,3.7-7.1,3.7c-4.8,0-8.7-3.9-8.7-8.7c0-3,1.5-5.5,3.7-7.1V30.5c-0.8-0.6-1.5-1.3-2.1-2.1H54.4
+	c-1.6,2.2-4.2,3.7-7.1,3.7c-4.8,0-8.7-3.9-8.7-8.7c0-4.8,3.9-8.7,8.7-8.7c3,0,5.6,1.5,7.1,3.7h16.8c1.6-2.2,4.2-3.7,7.1-3.7
+	c4.8,0,8.7,3.9,8.7,8.7c0,3-1.5,5.6-3.7,7.1v18.4c0.8,0.6,1.6,1.3,2.1,2.2h16.8c1.6-2.2,4.2-3.7,7.1-3.7c4.8,0,8.7,3.9,8.7,8.7
+	c0,3-1.5,5.6-3.7,7.1v18.4C116.6,83.1,118.1,85.7,118.1,88.6z"/>
+<circle class="st6" cx="47.3" cy="88.6" r="8.7"/>
+<path class="st8" d="M115.1,32.1h-11.4c-1.7,0-3-1.3-3-3V17.7c0-1.7,1.3-3,3-3h11.4c1.7,0,3,1.3,3,3V29
+	C118.1,30.7,116.7,32.1,115.1,32.1z"/>
+<path class="st8" d="M53,64.7H41.6c-1.7,0-3-1.3-3-3V50.3c0-1.7,1.3-3,3-3H53c1.7,0,3,1.3,3,3v11.4C56,63.4,54.6,64.7,53,64.7z"/>
+</svg>

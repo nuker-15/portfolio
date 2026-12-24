@@ -729,6 +729,20 @@ h1 {
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
 }
 
+.shot-grid figure {
+  margin: 0;
+}
+
+.shot-grid figcaption {
+  margin-top: 6px;
+  font-size: 0.85em;
+  text-align: center;
+}
+
+.shot-grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .dialog-bottom {
   margin-top: 26px;
   text-align: center;

@@ -2,14 +2,14 @@
 
 A minimal, dark portfolio site in **plain HTML, CSS and JavaScript** — no frameworks, no build step, no dependencies to install. The visual language (palette, type scale, 3-column project mosaic, accent-coloured project dialogs, resume and print layout) follows [schouffy.github.io](https://schouffy.github.io/#/), with original artwork.
 
-> **Content status:** Profile, About, Resume and Contact are populated from `resume 2026.pdf`, and profile facts were extended with the user's WCC (Nextwave Multimedia) and MindGymm (IACG Multimedia College) work. The **Games** page uses real titles with official key art and screenshots from Nextwave Multimedia and MindGymm. **Other projects** still uses clearly labelled sample placeholders, and `assets/avatar.svg` is a generic pixel-art avatar. Replace those before publishing.
+> **Content status:** Profile, About, Resume and Contact are populated from `resume 2026.pdf`, and profile facts were extended with the user's WCC (Nextwave Multimedia) and MindGymm (IACG Multimedia College) work. The **Games** page lists 22 real titles — World Cricket Championship 1–3 (Nextwave Multimedia) and 19 MindGymm cognitive-training games (IACG Multimedia College) — with official artwork, real gameplay screenshots and detail dialogs. **Other projects** still uses clearly labelled sample placeholders, and `assets/avatar.svg` is a generic pixel-art avatar. Replace those before publishing.
 
 ## Pages
 
 | Route | Page |
 | --- | --- |
 | `#/` | About me — intro and portrait |
-| `#/game-projects` | Games — 4 real titles (WCC series 1–3 and MindGymm) with detail dialogs |
+| `#/game-projects` | Games — 22 real titles (World Cricket Championship 1–3 and 19 MindGymm games) with detail dialogs |
 | `#/other-projects` | Other projects — 6 sample placeholder cards with detail dialogs |
 | `#/resume` | Resume — experience, skills and education, plus a **Print / Save as PDF** button |
 | `#/contact` | Contact — email, phone and LinkedIn |
@@ -56,22 +56,22 @@ Everything text-related is in **`js/data.js`**. Edit it with any text editor and
   - `name`, `accent` (6-digit hex), `meta` (small line shown at the top of the dialog)
   - `image` — cover path
   - `imagePosition` — optional CSS `background-position` for the cover crop, e.g. `"center 35%"`
-  - `shots` — optional array of two screenshot paths. If omitted, `{{shot1}}` / `{{shot2}}` fall back to `<image basename>-shot1.<ext>` / `-shot2.<ext>` using the cover's extension
+  - `shots` — optional array of screenshot paths, used in order as `{{shot1}}`, `{{shot2}}`, `{{shot3}}`…. If omitted, `{{shot1}}` / `{{shot2}}` fall back to `<image basename>-shot1.<ext>` / `-shot2.<ext>` using the cover's extension
   - `wide: true` — spans 2 columns in the desktop mosaic
   - `high: true` — spans 2 rows
-  - `html` — dialog body. Use `<div class="paragraph">…</div>` blocks, `.shot-grid` for two images, `.notice` (green) or `.notice.yellow` for callouts, and `{{shot1}}` / `{{shot2}}` for screenshots
+  - `html` — dialog body. Use `<div class="paragraph">…</div>` blocks, `.shot-grid` for screenshots (each an `<img>`, or a `<figure>` with a `<figcaption>`), `.notice` (green) or `.notice.yellow` for callouts, and `{{shot1}}` / `{{shot2}}` for screenshots
 - **`resume`** — intro HTML, `experience`, `skills`, `education`, `languages` and `interests` lists. `languages` and `interests` are hidden when left as empty arrays. Lists in the dialog/copy support the small HTML subset shown in the file.
 - **`contact`** — intro and `links` (`label`, `value`, `href`, `icon`, `external`). Available icons: `mail`, `phone`, `github`, `linkedin`, `itch`, `x`.
 
 ### Project images
 
-Each game in `js/data.js` lists its two screenshots explicitly with `shots`, so covers and screenshots can use any names or formats (SVG, PNG, JPG, WebP). If `shots` is omitted, a project whose `image` is `assets/projects/my-game.png` resolves `{{shot1}}` and `{{shot2}}` to `assets/projects/my-game-shot1.png` and `assets/projects/my-game-shot2.png`. Covers are cropped to fill the card; landscape images around **1400px wide** and screenshots around **1200–1400px wide (16:9)** work well.
+Each game in `js/data.js` lists its screenshots explicitly with `shots`, so covers and screenshots can use any names or formats (SVG, PNG, JPG, WebP). If `shots` is omitted, a project whose `image` is `assets/projects/my-game.png` resolves `{{shot1}}` and `{{shot2}}` to `assets/projects/my-game-shot1.png` and `assets/projects/my-game-shot2.png`. Covers are cropped to fill the card; landscape images around **1400px wide** and screenshots around **960–1400px wide (16:9)** work well.
 
-Game artwork in `assets/projects/` comes from the official [Nextwave Multimedia](https://www.nextwavemultimedia.com/) game pages (WCC, WCC2 and WCC3) and [MindGymm](https://mindgymm.com/) (landing page artwork, key art and official game illustrations). It is used here to describe the games Dhanush worked on; all rights remain with the respective owners. The MindGymm game-roster image is a montage of the platform's official illustrations.
+Game artwork in `assets/projects/` comes from the official [Nextwave Multimedia](https://www.nextwavemultimedia.com/) game pages (WCC, WCC2 and WCC3) and from [MindGymm](https://mindgymm.com/): each MindGymm game uses its official platform thumbnail as its cover, and the dialog screenshots are captured from the live MindGymm builds. It is used here to describe the games Dhanush worked on; all rights remain with the respective owners.
 
 ### Mosaic layout
 
-The desktop grid has 3 equal columns and 20px gaps; mobile is a single column. Mix `wide` and `high` cards so the rows fill without gaps — the 4 game cards (one `wide`, one `high`, two standard) and 6 sample app cards are balanced for this grid. Adding or removing projects may require adjusting the flags.
+The desktop grid has 3 equal columns and 20px gaps; mobile is a single column. Mix `wide` and `high` cards so the rows fill without gaps — the 22 game cards (one `wide`, one `high`, 20 standard) fill 8 full rows, and the 6 sample app cards are balanced for this grid. Adding or removing projects may require adjusting the flags.
 
 ### Replacing the sample projects
 

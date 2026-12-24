@@ -57,7 +57,7 @@
 
   const yearsOfExperience = () => Math.max(0, new Date().getFullYear() - Number(DATA.owner.careerStart || new Date().getFullYear()));
 
-  // Returns the two dialog screenshot paths for a project. Use an explicit
+  // Returns the dialog screenshot paths for a project. Use an explicit
   // `shots` array when a project has real images; otherwise fall back to
   // "<image basename>-shot1.<ext>" / "-shot2.<ext>" using the cover's extension.
   function projectShots(project) {
@@ -68,14 +68,12 @@
     return [`${base}-shot1${ext}`, `${base}-shot2${ext}`];
   }
 
-  // Replaces {{years}} and (for projects) {{shot1}} / {{shot2}} placeholders.
+  // Replaces {{years}} and (for projects) {{shot1}}, {{shot2}}, … placeholders.
   function fill(html, project) {
     let out = String(html == null ? "" : html).replace(/\{\{years\}\}/g, String(yearsOfExperience()));
     if (project) {
       const shots = projectShots(project);
-      out = out
-        .replace(/\{\{shot1\}\}/g, esc(shots[0] || ""))
-        .replace(/\{\{shot2\}\}/g, esc(shots[1] || ""));
+      out = out.replace(/\{\{shot(\d+)\}\}/g, (_, n) => esc(shots[n - 1]));
     }
     return out;
   }
